@@ -2,6 +2,8 @@
 
 # Question Heatmap｜提问热力图 in a Muse space beach skin
 
+**This is a Muse space template — the "Question Heatmap" space template.** It is for people who want to see their own AI-usage rhythm without opening a back-office report; install it and you gain a heatmap space: daily question counts painted as a calendar heatmap, counted one by one and auditable, tap any day for detail, and export your data to take away. It belongs to the Muse space beach skin (Muse空间沙滩皮肤) family and is an unofficial personal project, not affiliated with Meta or Muse.
+
 > Every question counts. Turn your days with AI into a heatmap you can see.
 
 **Question Heatmap** is a personal-space design that paints daily AI question counts as a calendar heatmap: every question counted one by one, a continuous green gradient, "no record" kept strictly apart from zero, tap any day for its details, and export your data to take it with you. It wears a **Muse space beach skin** (Muse beach theme skin) — a full-bleed beach header, one big line on the first screen, a coconut refresh button, shell annotations — so hard data never opens like a back-office report.
