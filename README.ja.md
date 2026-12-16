@@ -119,3 +119,7 @@
 ---
 
 Created by Tan (@helix1998) — Question Heatmap 提问热力图
+
+## スター履歴
+
+[![Star History Chart](https://api.star-history.com/svg?repos=helix1998/question-heatmap&type=Date)](https://star-history.com/#helix1998/question-heatmap&Date)

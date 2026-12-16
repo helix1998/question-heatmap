@@ -23,7 +23,7 @@
 | ![沙滩皮肤头图截图](assets/screenshots/hero-screen.jpg) | ![提问热力图演示](assets/screenshots/heatmap-demo.jpg) |
 | 打开第一帧就是成品，更新在后台静默完成 | 月历格子深浅即次数，连续渐变不分档 |
 
-## 卖点：有用、好玩、有价值
+## 价值：有用、好玩、有价值
 
 **有用**——你到底多常问 AI、哪天最猛、哪段日子在休息，一张图说清。计数口径钉死：全量逐条数每条提问，不用会话摘要条数、不抽样、不投影，数字可复核；导出 CSV / JSON / sqlite，数据在自己手里。
 
@@ -31,7 +31,7 @@
 
 **有价值**——这是一套真实自用、天天自动更新的空间设计，不是效果图。口径、色阶、脱敏、增量采集、导出细节都写在 [docs/design.md](docs/design.md)，照着就能在你自己的工具链里复刻一个属于你的版本。
 
-**核心卖点：用 AI 不再焦虑，而是舒适**——统计本该冷冰冰，这套 Muse空间沙滩皮肤把它换成沙滩休闲的感受：打开像度假，复盘像散步。无记录的日子用斜纹诚实标注「无记录≠未使用」，不制造断更焦虑，不拿空白吓你。
+**核心价值：用 AI 不再焦虑，而是舒适**——统计本该冷冰冰，这套 Muse空间沙滩皮肤把它换成沙滩休闲的感受：打开像度假，复盘像散步。无记录的日子用斜纹诚实标注「无记录≠未使用」，不制造断更焦虑，不拿空白吓你。
 
 ## 它长什么样（功能清单）
 
@@ -123,3 +123,7 @@ Question Heatmap is a personal-space design that turns daily AI question counts 
 ---
 
 Created by Tan (@helix1998) — Question Heatmap 提问热力图
+
+## 星标增长
+
+[![Star History Chart](https://api.star-history.com/svg?repos=helix1998/question-heatmap&type=Date)](https://star-history.com/#helix1998/question-heatmap&Date)

@@ -23,7 +23,7 @@
 | ![해변 스킨 헤더 스크린샷](assets/screenshots/hero-screen.jpg) | ![질문 히트맵 데모](assets/screenshots/heatmap-demo.jpg) |
 | 첫 프레임이 완성된 화면, 업데이트는 뒤에서 조용히 | 칸의 진하기가 곧 횟수, 구간이 아닌 연속 그라데이션 |
 
-## 매력: 쓸모 있고, 재미있고, 가치 있게
+## 가치: 쓸모 있고, 재미있고, 가치 있게
 
 **쓸모** — AI에게 얼마나 자주 묻는지, 어느 날이 정점이었는지, 어느 구간이 휴식이었는지 한 장으로 보입니다. 세는 규칙이 못 박혀 있습니다. 질문을 하나하나 전량 세고, 세션 요약 횟수·표본·투영을 쓰지 않아 숫자를 다시 확인할 수 있습니다. CSV / JSON / sqlite로 내보내 데이터는 내 손에 둡니다.
 
@@ -119,3 +119,7 @@
 ---
 
 Created by Tan (@helix1998) — Question Heatmap 提问热力图
+
+## 스타 히스토리
+
+[![Star History Chart](https://api.star-history.com/svg?repos=helix1998/question-heatmap&type=Date)](https://star-history.com/#helix1998/question-heatmap&Date)
