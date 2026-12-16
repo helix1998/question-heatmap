@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://helix1998.github.io/question-heatmap/sitemap.xml

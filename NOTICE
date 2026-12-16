@@ -1,0 +1,28 @@
+Question Heatmap 提问热力图
+Copyright (C) 2026 Tan (@helix1998)
+
+This product includes software and design materials developed by Tan.
+
+Licensing summary:
+- Code and templates in this repository are licensed under the
+  GNU Affero General Public License, version 3 (see LICENSE).
+- Documentation and original design assets under docs/ and assets/
+  are licensed under the Creative Commons Attribution-NonCommercial-
+  ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+
+Privacy note:
+- This repository contains no real question content, no real date
+  distribution, and no personal totals. Screenshots are redacted and
+  all demo data is fictional.
+
+Third-party notices:
+- No third-party code, skills, images, or text collections are
+  redistributed in this repository. References to third-party
+  products are nominative only; their names and trademarks belong
+  to their respective owners.
+- The GNU AGPL-3.0 license text in LICENSE is Copyright (C) 2007
+  Free Software Foundation, Inc., reproduced verbatim as permitted.
+
+Attribution: when redistributing, retain this NOTICE file, the
+LICENSE file, and the credit line "Created by Tan (@helix1998) —
+Question Heatmap 提问热力图" in your README.

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>提问热力图 Question Heatmap｜Muse空间沙滩皮肤里的提问热力图</title>
+<meta name="description" content="提问热力图：把每日 AI 提问次数画成月历热力图，穿 Muse空间沙滩皮肤（Muse沙滩主题皮肤）。全量逐条计数、连续渐变、无记录≠未使用、点天看明细、CSV/JSON/sqlite 真导出。非官方个人项目，与 Meta 及 Muse 官方无关。">
+<meta name="keywords" content="提问热力图,Muse空间沙滩皮肤,Muse空间皮肤,Muse沙滩主题皮肤,Muse空间玩法,AI 提问统计,月历热力图,question heatmap,AI usage heatmap,calendar heatmap,Muse space beach skin,Muse beach theme skin">
+<meta property="og:title" content="提问热力图 Question Heatmap｜Muse空间沙滩皮肤">
+<meta property="og:description" content="每一次提问，都算数。把你和 AI 的日子，画成一张看得见的热力图。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/hero.jpg">
+<link rel="alternate" hreflang="zh" href="README.md">
+<link rel="alternate" hreflang="en" href="README.en.md">
+<link rel="alternate" hreflang="ko" href="README.ko.md">
+<link rel="alternate" hreflang="ja" href="README.ja.md">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Question Heatmap 提问热力图","applicationCategory":"ProductivityApplication","operatingSystem":"Web","description":"Daily AI question counts as a calendar heatmap in a Muse space beach skin. Unofficial personal project, not affiliated with Meta or Muse.","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}
+</script>
+<style>
+:root{--bg:#fff8ec;--card:#fff;--ink:#173a2e;--ink2:#4a6357;--line:#eadfc8;--sea:#0e6b7a;--coral:#ff7a59;--sand:#fdf1d7}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(255,248,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.logo{font-weight:800;font-size:18px;color:var(--ink);text-decoration:none}
+nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap}nav a{color:var(--ink2);text-decoration:none;font-size:14px}
+.lang{display:flex;gap:4px}.lang button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:6px 10px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.hero{position:relative;border-radius:28px;overflow:hidden;margin:22px 0}
+.hero img{display:block;width:100%;height:auto}
+.hero .cap{position:absolute;inset:auto 0 0 0;padding:64px 28px 28px;text-align:center;color:#fff;background:linear-gradient(transparent,rgba(10,40,35,.55))}
+.hero h1{font-size:clamp(30px,5.4vw,54px);margin:0;line-height:1.15;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero p{margin:10px 0 0;font-size:clamp(14px,2vw,18px)}
+.cta{display:inline-block;margin-top:16px;background:var(--coral);color:#fff;font-weight:700;padding:12px 26px;border-radius:999px;text-decoration:none;min-height:44px}
+.notice{background:var(--sand);border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:14px;color:var(--ink2)}
+section{margin:44px 0}h2{font-size:28px;margin:0 0 8px}.sub{color:var(--ink2);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.card h3{margin:0 0 8px;font-size:19px}.card p{margin:0;color:var(--ink2);font-size:15px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+figure img{display:block;width:100%;height:auto;border-radius:14px}
+figcaption{margin-top:10px;color:var(--ink2);font-size:14px}figcaption b{color:var(--ink)}
+.months{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.month{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.month h3{margin:0 0 10px;font-size:17px}
+.cells{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cell{height:22px;border-radius:6px;border:0;cursor:pointer;padding:0}
+.cell:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.legend{display:flex;align-items:center;gap:10px;margin-top:14px;color:var(--ink2);font-size:13px}
+.bar{height:12px;flex:1;max-width:360px;border-radius:999px;background:linear-gradient(to right,rgb(235,237,240) 0%,rgb(198,236,210) 6%,rgb(155,233,168) 18%,rgb(105,217,138) 32%,rgb(64,196,99) 46%,rgb(47,178,87) 60%,rgb(25,159,74) 74%,rgb(18,131,60) 87%,rgb(4,61,26) 100%)}
+#tip{min-height:28px;font-weight:700;margin-top:10px}
+ol.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;color:var(--ink2)}
+ol.steps b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;min-height:32px}details p{color:var(--ink2)}
+footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--ink2);font-size:14px}
+a{color:var(--sea)}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#top">提问热力图</a>
+<nav aria-label="页面导航">
+<a href="#what" data-i18n="navWhat">是什么</a><a href="#demo" data-i18n="navDemo">演示</a><a href="#start" data-i18n="navStart">三步开始</a><a href="#faq" data-i18n="navFaq">问答</a><a href="#license" data-i18n="navLicense">许可证</a>
+</nav>
+<div class="lang" role="group" aria-label="语言 / Language">
+<button type="button" data-lang="zh" aria-pressed="true">中文</button>
+<button type="button" data-lang="en" aria-pressed="false">EN</button>
+<button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+<button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+</div>
+</div></header>
+
+<main id="top" class="wrap">
+<div class="hero">
+<img src="assets/hero.jpg" alt="提问热力图沙滩头图：躺椅上的吉祥物抱着椰子饮料，冲浪板与椰树海浪">
+<div class="cap">
+<h1 data-i18n="h1">每一次提问，都算数</h1>
+<p data-i18n="heroSub">提问热力图 · Muse空间沙滩皮肤里的月历热力图</p>
+<a class="cta" href="#demo" data-i18n="cta">打开热力图演示</a>
+</div>
+</div>
+
+<p class="notice" data-i18n="notice">非官方声明：本项目是个人独立项目，与 Meta 及 Muse 官方无关，未获得其背书；文中产品名仅用于说明适用场景。提问内容属于个人数据，本页不含任何真实提问、真实日期分布或个人总数；截图已脱敏，热力图为虚构演示数据。</p>
+
+<section id="what">
+<h2 data-i18n="whatH">这是什么</h2>
+<p class="sub" data-i18n="whatSub">把每日 AI 提问次数画成月历热力图：口径硬得可复核，打开软得像度假。</p>
+<div class="grid">
+<div class="card"><h3 data-i18n="c1h">全量逐条计数</h3><p data-i18n="c1p">逐条数每条提问，不用会话摘要、不抽样、不投影；增量采集不漏不重，唯一键去重，数字可复核。</p></div>
+<div class="card"><h3 data-i18n="c2h">连续渐变，不分档</h3><p data-i18n="c2p">颜色按次数连续变深，100 次封顶；20 与 80 一眼可分，图例是真渐变，悬停显示确切次数。</p></div>
+<div class="card"><h3 data-i18n="c3h">无记录≠未使用</h3><p data-i18n="c3p">起始日之前斜纹、未来白格、真零浅灰，三种空不混为一谈，不制造断更焦虑。</p></div>
+<div class="card"><h3 data-i18n="c4h">隐私分层，真导出</h3><p data-i18n="c4p">明细只给本人，分享只给热力分布；敏感串脱敏先行。CSV / JSON / sqlite 真下载带走。</p></div>
+</div>
+</section>
+
+<section>
+<h2 data-i18n="shotsH">截图示例</h2>
+<p class="sub" data-i18n="shotsSub">左：真实头图截图，已裁掉个人总数。右：热力分布演示，数据虚构。</p>
+<div class="shots">
+<figure><img src="assets/screenshots/hero-screen.jpg" alt="沙滩皮肤头图截图（脱敏）"><figcaption><b data-i18n="s1h">沙滩皮肤，盛装登场</b><br><span data-i18n="s1p">打开第一帧就是成品，更新在后台静默完成。</span></figcaption></figure>
+<figure><img src="assets/screenshots/heatmap-demo.jpg" alt="提问热力图演示（虚构数据）"><figcaption><b data-i18n="s2h">热力分布，一眼看懂</b><br><span data-i18n="s2p">月历格子深浅即次数，连续渐变不分档。</span></figcaption></figure>
+</div>
+</section>
+
+<section id="demo">
+<h2 data-i18n="demoH">点一点：虚构演示</h2>
+<p class="sub" data-i18n="demoSub">下面四个月的数据全部虚构。点任意一格，看它代表多少次——真实版里点开是当天明细，仅本人可见。</p>
+<div class="months" id="months"></div>
+<div class="legend"><span>0</span><div class="bar" aria-hidden="true"></div><span>100+</span></div>
+<p id="tip" role="status"></p>
+</section>
+
+<section id="start">
+<h2 data-i18n="startH">用法三步</h2>
+<p class="sub" data-i18n="startSub">先口径，后色阶，再皮肤。</p>
+<ol class="steps">
+<li><b data-i18n="st1h">1 · 先定口径</b><span data-i18n="st1p">什么算一次、按哪个时区归日、起始日之前怎么标注，先写下来再谈配色。</span></li>
+<li><b data-i18n="st2h">2 · 接你的数据源</b><span data-i18n="st2p">逐条记录入库，唯一键去重，增量采集只收截止时间之后的新记录，敏感串先脱敏。</span></li>
+<li><b data-i18n="st3h">3 · 套沙滩皮肤</b><span data-i18n="st3p">大整幅头图、首屏一句大字、椰子刷新、按钮灰化，照设计详解复刻。</span></li>
+</ol>
+</section>
+
+<section id="faq">
+<h2 data-i18n="faqH">常见问题</h2>
+<details><summary data-i18n="q1">为什么不用固定档位配色？</summary><p data-i18n="a1">分档会把 21 次和 49 次涂成同一个颜色，真实差距被抹平。连续渐变每多问一次就深一点，100 次封顶避免极端值压扁全图，确切数字悬停可见。</p></details>
+<details><summary data-i18n="q2">「无记录≠未使用」是什么意思？</summary><p data-i18n="a2">起始日之前的斜纹格只是没有采集记录，不代表那天没用过 AI。把没记录画成零是撒谎，也会制造断更焦虑，所以三种空分开画。</p></details>
+<details><summary data-i18n="q3">我的提问内容会被公开吗？</summary><p data-i18n="a3">不会。明细只在你自己的空间里给本人看；公开材料只含脱敏头图与虚构演示数据，连个人总数都不进仓库。</p></details>
+<details><summary data-i18n="q4">免费吗？</summary><p data-i18n="a4">个人使用免费：代码与模板 AGPL-3.0，文档与自有设计 CC BY-NC-SA 4.0。闭源或商业使用需单独授权，见 COMMERCIAL.md。</p></details>
+</section>
+
+<section id="license">
+<h2 data-i18n="licH">许可证与联系</h2>
+<p class="sub"><span data-i18n="licP">代码与模板 AGPL-3.0，文档与自有设计 CC BY-NC-SA 4.0。日常问题走仓库 Issue 与 Discussions；商业授权见</span> <a href="COMMERCIAL.md">COMMERCIAL.md</a>，<span data-i18n="licP2">项目名使用见</span> <a href="TRADEMARK.md">TRADEMARK.md</a>。</p>
+<p><a href="README.md">中文说明</a> · <a href="README.en.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ja.md">日本語</a> · <a href="docs/design.md" data-i18n="designLink">设计思路详解</a></p>
+</section>
+</main>
+
+<footer><div class="wrap">
+<p data-i18n="foot1">本项目是个人独立项目，与 Meta 及任何 AI 产品官方无关，未获得其背书。文中提及的第三方名称仅用于说明兼容场景，其商标归各自权利方所有。</p>
+<p>Created by Tan (@helix1998) — Question Heatmap 提问热力图</p>
+</div></footer>
+
+<script>
+const I18N={
+en:{navWhat:"What",navDemo:"Demo",navStart:"3 steps",navFaq:"FAQ",navLicense:"License",h1:"Every question counts",heroSub:"Question Heatmap · a calendar heatmap in a Muse space beach skin",cta:"Open the demo",notice:"Unofficial: an independent personal project, not affiliated with Meta or Muse and not endorsed by them; product names only describe where it fits. Question content is personal data — this page holds no real questions, date distribution, or personal totals; screenshots are redacted and heatmap data is fictional.",whatH:"What this is",whatSub:"Daily AI question counts as a calendar heatmap: counting you can re-check, opening like a vacation.",c1h:"Counted one by one",c1p:"Every question counted individually — no session summaries, sampling, or projection; incremental collection with unique-key dedupe.",c2h:"Continuous gradient, no bands",c2p:"Color deepens with every question, capped at 100; 20 vs 80 reads instantly and hover shows the exact count.",c3h:"No record ≠ not used",c3p:"Hatched before the start day, white for the future, pale grey for real zeros — three empties, never conflated.",c4h:"Privacy layers, true export",c4p:"Details for the owner, distribution for sharing; redaction first. True CSV / JSON / sqlite downloads.",shotsH:"Screenshots",shotsSub:"Left: real header screenshot with the personal total cropped out. Right: fictional heatmap demo.",s1h:"Beach skin, dressed on arrival",s1p:"First frame is the finished page; updates happen silently behind it.",s2h:"Heat distribution at a glance",s2p:"Cell depth is the count — continuous gradient, no bands.",demoH:"Tap it: fictional demo",demoSub:"All four months below are fictional. Tap a cell to see its count — in the real space it opens that day's details, owner only.",startH:"How to use it, in three steps",startSub:"Counting rule first, color second, skin last.",st1h:"1 · Define the counting rule",st1p:"What counts as one, which timezone assigns the day, how pre-start days are labelled — write it before color.",st2h:"2 · Connect your data",st2p:"Store records one by one, dedupe by unique key, collect incrementally after the cutoff, redact first.",st3h:"3 · Apply the beach skin",st3p:"Full-bleed header, one big line, coconut refresh, greying buttons — follow the design notes.",faqH:"FAQ",q1:"Why not fixed color bands?",a1:"Bands paint 21 and 49 the same color and flatten real differences. A continuous gradient deepens per question, capped at 100, with exact counts on hover.",q2:"What does “no record ≠ not used” mean?",a2:"Hatched cells before the start day only mean nothing was collected — not that AI went unused. Drawing no-record as zero would be a lie.",q3:"Will my questions be published?",a3:"No. Details stay in your own space; public material holds only a redacted header and fictional demo data — not even personal totals.",q4:"Is it free?",a4:"Free for personal use: code and templates AGPL-3.0, docs and design CC BY-NC-SA 4.0. Commercial use needs a separate license.",licH:"License and contact",licP:"Code and templates AGPL-3.0; docs and original design CC BY-NC-SA 4.0. Questions via Issues and Discussions; commercial licensing in",licP2:"project-name rules in",designLink:"Design notes",foot1:"An independent personal project, not affiliated with Meta or any AI product's official team, and not endorsed by them. Third-party names describe compatible scenarios only; trademarks belong to their owners."},
+ko:{navWhat:"소개",navDemo:"데모",navStart:"세 단계",navFaq:"질문",navLicense:"라이선스",h1:"모든 질문이 셉니다",heroSub:"질문 히트맵 · Muse 공간 해변 스킨 속의 달력 히트맵",cta:"데모 열기",notice:"비공식 선언: 개인 독립 프로젝트로 Meta 및 Muse 공식과 무관하며 보증을 받지 않았습니다. 질문 내용은 개인 데이터이므로 이 페이지에는 실제 질문·날짜 분포·개인 총합이 없습니다. 스크린샷은 가려졌고 데이터는 허구입니다.",whatH:"이게 뭔가요",whatSub:"하루 AI 질문 횟수를 달력 히트맵으로: 다시 확인할 수 있는 셈법, 휴가처럼 열리는 화면.",c1h:"하나하나 전량 세기",c1p:"세션 요약·표본·투영 없이 질문을 하나씩 세고, 고유 키로 중복을 막는 증분 수집.",c2h:"구간 없는 연속 그라데이션",c2p:"질문이 늘수록 진해지고 100에서 상한. 20과 80이 한눈에 갈리고 호버로 정확한 숫자를 봅니다.",c3h:"기록 없음 ≠ 사용 안 함",c3p:"시작일 전 빗금, 미래 흰 칸, 실제 0 연회색 — 세 빈칸을 섞지 않습니다.",c4h:"프라이버시 층위, 진짜 내보내기",c4p:"상세는 본인에게, 공유는 분포만. 가리기 먼저, CSV / JSON / sqlite 진짜 다운로드.",shotsH:"스크린샷",shotsSub:"왼쪽: 개인 총합을 잘라낸 실제 헤더. 오른쪽: 허구 히트맵 데모.",s1h:"해변 스킨, 첫 화면부터 완성",s1p:"첫 프레임이 완성 화면, 업데이트는 뒤에서 조용히.",s2h:"열 분포를 한눈에",s2p:"칸의 진하기가 곧 횟수, 연속 그라데이션.",demoH:"눌러보기: 허구 데모",demoSub:"아래 네 달은 전부 허구입니다. 칸을 누르면 횟수가 보입니다. 실제 공간에서는 그날 상세가 본인에게만 열립니다.",startH:"사용법 세 단계",startSub:"세는 규칙 먼저, 색 다음, 스킨 마지막.",st1h:"1 · 세는 규칙 정하기",st1p:"무엇이 1회인지, 어느 시간대로 날짜를 정하는지, 시작일 전 표시를 색보다 먼저 적습니다.",st2h:"2 · 데이터 연결",st2p:"기록을 하나씩 저장하고 고유 키 중복 제거, 기준 시각 이후만 증분 수집, 가리기 먼저.",st3h:"3 · 해변 스킨 입히기",st3p:"화면 가득 헤더, 첫 화면 한 줄, 코코넛 새로고침, 버튼 회색화를 설계 문서대로.",faqH:"자주 묻는 질문",q1:"왜 고정 구간이 아닌가요?",a1:"구간은 21과 49를 같은 색으로 칠해 차이를 뭉갭니다. 연속 그라데이션은 질문마다 진해지고 100에서 상한, 정확한 숫자는 호버로 봅니다.",q2:"「기록 없음 ≠ 사용 안 함」은?",a2:"시작일 전 빗금은 수집 기록이 없다는 뜻일 뿐, 그날 AI를 안 썼다는 뜻이 아닙니다.",q3:"내 질문이 공개되나요?",a3:"아닙니다. 상세는 내 공간에서 본인만 보고, 공개 자료에는 가려진 헤더와 허구 데모만 있습니다.",q4:"무료인가요?",a4:"개인 사용 무료: 코드와 템플릿 AGPL-3.0, 문서와 디자인 CC BY-NC-SA 4.0. 상업 사용은 별도 라이선스.",licH:"라이선스와 연락",licP:"코드와 템플릿 AGPL-3.0, 문서와 자작 디자인 CC BY-NC-SA 4.0. 질문은 Issue와 Discussions로, 상업 라이선스는",licP2:"프로젝트명 규칙은",designLink:"설계 문서",foot1:"개인 독립 프로젝트로 Meta 및 어떤 AI 제품 공식과도 무관하며 보증을 받지 않았습니다. 제3자 명칭은 호환 장면 설명용이며 상표는 각 권리자에게 있습니다."},
+ja:{navWhat:"紹介",navDemo:"デモ",navStart:"3ステップ",navFaq:"質問",navLicense:"ライセンス",h1:"すべての質問が数えられます",heroSub:"質問ヒートマップ · Museスペース ビーチスキンの中のカレンダーヒートマップ",cta:"デモを開く",notice:"非公式の宣言：個人の独立プロジェクトであり、MetaおよびMuse公式とは関係なく保証も受けていません。質問内容は個人データのため、本ページに実際の質問・日付分布・個人の合計はありません。スクリーンショットはマスキング済み、データは架空です。",whatH:"これは何ですか",whatSub:"1日のAI質問回数をカレンダーヒートマップに：再検証できる数え方、休暇のように開く画面。",c1h:"1件ずつ全量数える",c1p:"セッション要約・サンプリング・投影なしで1件ずつ数え、一意キーで重複を防ぐ増分収集。",c2h:"段階のない連続グラデーション",c2p:"質問ごとに濃くなり100で上限。20と80が一目で分かり、ホバーで正確な数字が見えます。",c3h:"記録なし ≠ 未使用",c3p:"開始日より前は斜線、未来は白、本物の0は薄灰——3つの空を混ぜません。",c4h:"プライバシーの層、本物の書き出し",c4p:"詳細は本人へ、共有は分布だけ。マスキングが先、CSV / JSON / sqliteの実ダウンロード。",shotsH:"スクリーンショット",shotsSub:"左：個人の合計を切り取った実際のヘッダー。右：架空ヒートマップデモ。",s1h:"ビーチスキン、最初から完成形",s1p:"最初のフレームが完成画面、更新は裏で静かに。",s2h:"熱の分布を一目で",s2p:"マスの濃さが回数そのもの、連続グラデーション。",demoH:"タップしてみる：架空デモ",demoSub:"下の4か月はすべて架空です。マスをタップすると回数が見えます。実際のスペースではその日の詳細が本人だけに開きます。",startH:"使い方3ステップ",startSub:"数え方が先、色が次、スキンが最後。",st1h:"1 · 数え方を決める",st1p:"何が1回か、どのタイムゾーンで日付を決めるか、開始日より前の表示を色より先に書きます。",st2h:"2 · データをつなぐ",st2p:"記録を1件ずつ保存し一意キーで重複排除、基準時刻より後だけ増分収集、マスキングが先。",st3h:"3 · ビーチスキンを着せる",st3p:"画面いっぱいのヘッダー、大きな一行、ココナッツ更新、ボタンの灰色化を設計文書どおりに。",faqH:"よくある質問",q1:"なぜ固定段階ではないのですか？",a1:"段階は21と49を同じ色に塗り差を潰します。連続グラデーションは質問ごとに濃くなり100で上限、正確な数字はホバーで見えます。",q2:"「記録なし ≠ 未使用」とは？",a2:"開始日より前の斜線は収集記録がないという意味で、その日にAIを使わなかった意味ではありません。",q3:"私の質問は公開されますか？",a3:"されません。詳細は自分のスペースで本人だけが見て、公開資料にはマスキング済みヘッダーと架空デモだけが入っています。",q4:"無料ですか？",a4:"個人利用は無料：コードとテンプレートはAGPL-3.0、文書とデザインはCC BY-NC-SA 4.0。商用利用には別途ライセンスが必要です。",licH:"ライセンスと連絡",licP:"コードとテンプレートはAGPL-3.0、文書と自作デザインはCC BY-NC-SA 4.0。質問はIssueとDiscussionsへ、商用ライセンスは",licP2:"プロジェクト名の規則は",designLink:"設計文書",foot1:"個人の独立プロジェクトであり、MetaおよびいかなるAI製品の公式とも関係なく保証も受けていません。第三者の名称は互換場面の説明用で、商標は各権利者に帰属します。"}
+};
+const zh={};document.querySelectorAll("[data-i18n]").forEach(el=>zh[el.dataset.i18n]=el.textContent);
+function setLang(l){const d=l==="zh"?zh:I18N[l];document.querySelectorAll("[data-i18n]").forEach(el=>{if(d[el.dataset.i18n])el.textContent=d[el.dataset.i18n]});document.documentElement.lang={zh:"zh-CN",en:"en",ko:"ko",ja:"ja"}[l];document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===l)))}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+// fictional demo heatmap
+const anchors=[[0,[235,237,240]],[.06,[198,236,210]],[.18,[155,233,168]],[.32,[105,217,138]],[.46,[64,196,99]],[.6,[47,178,87]],[.74,[25,159,74]],[.87,[18,131,60]],[1,[4,61,26]]];
+function col(v){if(v<=0)return"rgb(235,237,240)";const t=Math.min(1,v/100);for(let i=1;i<anchors.length;i++){if(t<=anchors[i][0]){const[t0,c0]=anchors[i-1],[t1,c1]=anchors[i],f=(t-t0)/(t1-t0);return"rgb("+c0.map((c,k)=>Math.round(c+(c1[k]-c)*f)).join(",")+")"}}return"rgb(4,61,26)"}
+let seed=7;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+const tip=document.getElementById("tip"),box=document.getElementById("months");
+[3,4,5,6].forEach(m=>{const div=document.createElement("div");div.className="month";div.innerHTML="<h3>"+m+" 月 · 演示</h3>";const cells=document.createElement("div");cells.className="cells";
+const first=(new Date(2026,m-1,1).getDay()+6)%7,days=new Date(2026,m,0).getDate();
+for(let i=0;i<first;i++){const s=document.createElement("span");cells.appendChild(s)}
+for(let d=1;d<=days;d++){const v=[0,2,6,12,20,34,52,78,96][Math.floor(rnd()*9)];const b=document.createElement("button");b.type="button";b.className="cell";b.style.background=col(v);b.setAttribute("aria-label",m+"月"+d+"日 演示 "+v+" 次");b.addEventListener("click",()=>{tip.textContent="演示 · "+m+" 月 "+d+" 日："+v+" 次（虚构数据）"});cells.appendChild(b)}
+div.appendChild(cells);box.appendChild(div)});
+</script>
+</body>
+</html>

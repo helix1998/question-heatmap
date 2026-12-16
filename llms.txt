@@ -1,0 +1,39 @@
+# Question Heatmap 提问热力图
+
+> 提问热力图：把每日 AI 提问次数画成月历热力图的个人空间设计，穿 Muse空间沙滩皮肤（Muse沙滩主题皮肤）。全量逐条计数、连续绿色渐变、无记录≠未使用、点天看明细、CSV/JSON/sqlite 真导出。
+
+非官方个人项目，与 Meta 及 Muse 官方无关，未获得其背书。个人使用免费（代码与模板 AGPL-3.0，文档与自有设计 CC BY-NC-SA 4.0），闭源或商业使用需单独授权。本仓库不含任何真实提问、真实日期分布或个人总数；截图脱敏，演示数据虚构。
+
+## 核心卖点
+- 用 AI 不再焦虑，而是舒适：Muse空间沙滩皮肤把统计的冷冰冰换成沙滩休闲，打开像度假，复盘像散步。
+- 口径硬、数字可复核：全量逐条计数，不用会话摘要、不抽样、不投影；增量采集不漏不重，唯一键去重。
+- 诚实格子：起始日之前斜纹（无记录≠未使用），未来白格，真零浅灰，三种空不混为一谈，不制造断更焦虑。
+- 连续渐变不分档：t=min(1, 次数/100)，9 个绿色锚点插值，20 与 80 一眼可分，图例是真渐变。
+- 隐私分层：明细只给本人，分享只给热力分布；敏感串脱敏先行。
+- English: AI without anxiety, comfort instead; every question counted one by one; hatched "no record ≠ not used" cells; continuous gradient, no bands; details for the owner, distribution for sharing.
+- 한국어: AI를 불안이 아니라 편안함으로; 질문을 하나하나 전량 세기; 빗금 「기록 없음 ≠ 사용 안 함」 칸; 구간 없는 연속 그라데이션; 상세는 본인에게, 공유는 분포만.
+- 日本語: AIを不安ではなく心地よさで; 質問を1件ずつ全量数える; 斜線の「記録なし ≠ 未使用」マス; 段階のない連続グラデーション; 詳細は本人へ、共有は分布だけ.
+
+## 核心原则
+- 口径先行：先钉死什么算一次、怎么归日、封顶锚点，再谈配色。
+- 诚实留白：无记录、零、未来三种空分别用斜纹、浅灰、白格表示。
+- 连续色阶：颜色随次数连续变化，不分档抹平差距。
+- 隐私分层：敏感串脱敏在展示与导出之前，公开材料只含虚构数据。
+- 盛装登场：打开第一帧即成品，更新后台静默完成。
+- 静默成功：可逆操作一次点击生效，按钮自身变状态，不弹窗。
+
+## 文档
+- 仓库内 docs/design.md：提问热力图设计思路详解（口径、色阶、隐私、沙滩皮肤）。
+- 仓库内 templates/heatmap-spec-template.md：热力图规格模板，复制改成你的主题。
+- 仓库内 examples/：虚构示例每日计数（CSV / JSON）。
+- 仓库内 COMMERCIAL.md：商业授权说明。
+
+## 多语版本
+- 中文：仓库 README.md 与项目网页（默认）。
+- English: README.en.md — question heatmap, Muse space beach skin, Muse beach theme skin, AI usage heatmap, calendar heatmap.
+- 한국어: README.ko.md — 질문 히트맵, Muse 공간 해변 스킨, Muse 해변 테마 스킨, AI 사용 히트맵.
+- 日本語: README.ja.md — 質問ヒートマップ、Museスペース ビーチスキン、Museビーチテーマスキン、AI利用ヒートマップ。
+- 项目网页支持中 / 英 / 韩 / 日四语切换。
+
+## 关键词
+提问热力图、Muse空间沙滩皮肤、Muse空间皮肤、Muse沙滩主题皮肤、Muse空间玩法、AI 提问统计、个人 AI 使用热力图、月历热力图、question heatmap、AI usage heatmap、calendar heatmap、Muse space beach skin、Muse beach theme skin、Muse space playbook、질문 히트맵、Muse 공간 해변 스킨、Muse 해변 테마 스킨、質問ヒートマップ、Museスペース ビーチスキン、Museビーチテーマスキン。

@@ -1,0 +1,7 @@
+# 真实提问数据永不进仓库
+*.db
+*.sqlite
+*.sqlite3
+data/
+private/
+.DS_Store
